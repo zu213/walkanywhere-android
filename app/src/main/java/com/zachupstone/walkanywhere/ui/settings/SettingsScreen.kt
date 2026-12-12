@@ -34,6 +34,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalUriHandler
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.zachupstone.walkanywhere.ui.onboarding.OnboardingContainer
 
@@ -54,13 +55,17 @@ fun Settings(settingsViewModel: SettingsViewModel, onBack: () -> Unit) {
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
                 title = {
-                    Text("Settings")
+                    Text(
+                        "Settings",
+                        fontWeight = FontWeight.Bold
+                    )
                 },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
                         Icon(
                             imageVector = Icons.Filled.Close,
-                            contentDescription = "Add Route"
+                            contentDescription = "Add Route",
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 },

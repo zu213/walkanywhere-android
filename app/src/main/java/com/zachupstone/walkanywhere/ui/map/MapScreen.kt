@@ -27,6 +27,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -156,7 +157,9 @@ fun MainRoute(mapViewModel: MapViewModel, routeData: RouteWithSteps?) {
                             }
 
                             LinearProgressIndicator(
-                                progress = { percentWalked!! },
+                                progress = {
+                                    percentWalked ?: 0f
+                                },
                                 modifier = Modifier.fillMaxWidth()
                                     .padding(top = 17.dp, bottom = 1.dp).height(16.dp),
                                 color = Color.Blue,
@@ -205,19 +208,22 @@ fun MainRoute(mapViewModel: MapViewModel, routeData: RouteWithSteps?) {
                             imageVector = Icons.Default.FavoriteBorder,
                             contentDescription = "favourite",
                             modifier = Modifier.size(56.dp),
+                            tint = MaterialTheme.colorScheme.secondary
                         )
                     }
                     Text(
                         "No Route Selected",
-                        fontSize = 24.sp,
+                        fontSize = 22.sp,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        fontWeight = FontWeight.Bold
                     )
                     Text(
                         "Go to the Routes tab and favourite a Route",
                         fontSize = 16.sp,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth()
+                        modifier = Modifier.fillMaxWidth(),
+                        color = MaterialTheme.colorScheme.tertiary
                     )
                 }
                 Spacer(Modifier.weight(1f))

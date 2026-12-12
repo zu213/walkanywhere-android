@@ -192,10 +192,17 @@ fun MainScaffold(onSettingsClick: () -> Unit) {
                         Icon(
                             painterResource(it.icon),
                             contentDescription = it.label,
-                            modifier = Modifier.size(32.dp)
+                            modifier = Modifier.size(32.dp),
+                            tint = if(it == currentDestination) MaterialTheme.colorScheme.surfaceBright else MaterialTheme.colorScheme.primary
                         )
                     },
-                    label = { Text(it.label) },
+                    label = {
+                        Text(
+                            it.label,
+                            color = if(it == currentDestination) MaterialTheme.colorScheme.surfaceBright else MaterialTheme.colorScheme.primary
+                        )
+
+                    },
                     selected = it == currentDestination,
                     onClick = { currentDestination = it }
                 )
@@ -231,10 +238,9 @@ enum class AppDestinations(
     val label: String,
     val icon: Int,
 ) {
-    HOME("Current Route", R.drawable.ic_directions_walk),
+    HOME("Main Route", R.drawable.ic_star),
     ROUTES("Routes", R.drawable.ic_list_hamburger),
-
-    STEPS("Steps", R.drawable.ic_podiatry),
+    STEPS("Steps", R.drawable.ic_directions_walk),
 }
 
 

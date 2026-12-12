@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -23,15 +22,14 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -45,7 +43,6 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.zachupstone.walkanywhere.ui.theme.WalkAnywhereTheme
-import com.zachupstone.walkanywhere.ui.steps.StepsViewModel
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import androidx.compose.ui.platform.LocalLocale
@@ -72,19 +69,23 @@ fun Steps(stepsViewModel: StepsViewModel, onSettingsClick: () -> Unit) {
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
                 title = {
-                    Text("Step History")
+                    Text(
+                        "Step History",
+                        fontWeight = FontWeight.Bold
+                    )
                 },
                 actions = {
                     IconButton(onClick = onSettingsClick) {
                         Icon(
                             imageVector = Icons.Filled.Settings,
-                            contentDescription = "Settings"
+                            contentDescription = "Settings",
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 },
@@ -204,7 +205,7 @@ fun Steps(stepsViewModel: StepsViewModel, onSettingsClick: () -> Unit) {
                 }
             }
         } else {
-            Column(Modifier.padding(innerPadding).fillMaxSize()) {
+            Column(Modifier.padding(innerPadding).fillMaxSize().padding(horizontal = 16.dp)) {
                 Spacer(Modifier.weight(1f))
                 if(loading) {
 //                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
@@ -215,26 +216,39 @@ fun Steps(stepsViewModel: StepsViewModel, onSettingsClick: () -> Unit) {
 //                        )
 //                    }
                 } else {
-                    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
+                    Row(
+                        Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.Center
+                    ) {
                         Icon(
                             painterResource(R.drawable.ic_podiatry),
                             contentDescription = "routes",
-                            modifier = Modifier.size(56.dp)
+                            modifier = Modifier.size(56.dp),
+                            tint = MaterialTheme.colorScheme.secondary
                         )
                     }
                     if (fetchingStepsData) {
                         Text(
                             "Fetching Step data...",
-                            fontSize = 24.sp,
+                            fontSize = 22.sp,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            fontWeight = FontWeight.Bold
                         )
                     } else {
                         Text(
                             "No History Recorded Yet.",
-                            fontSize = 24.sp,
+                            fontSize = 22.sp,
                             textAlign = TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth()
+                            modifier = Modifier.fillMaxWidth(),
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            "Steps are updated hourly or when the app is force closed",
+                            fontSize = 14.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.fillMaxWidth(),
+                            color = MaterialTheme.colorScheme.tertiary
                         )
                     }
                 }

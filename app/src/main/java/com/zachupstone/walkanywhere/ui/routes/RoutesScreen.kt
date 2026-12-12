@@ -22,10 +22,11 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.filled.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CenterAlignedTopAppBar
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -36,6 +37,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
@@ -48,11 +50,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.zachupstone.walkanywhere.R.drawable.ic_directions_walk
 import com.zachupstone.walkanywhere.data.db.RouteWithSteps
 import com.zachupstone.walkanywhere.ui.map.MainRoute
@@ -89,13 +93,16 @@ fun Routes(routesViewModel: RoutesViewModel) {
 
     Scaffold(
         topBar = {
-            CenterAlignedTopAppBar(
+            TopAppBar(
                 colors = TopAppBarDefaults.topAppBarColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer,
                     titleContentColor = MaterialTheme.colorScheme.primary,
                 ),
                 title = {
-                    Text("My Routes")
+                    Text(
+                        "My Routes",
+                        fontWeight = FontWeight.Bold
+                    )
                 },
                 actions = {
                     IconButton(onClick = {
@@ -103,7 +110,8 @@ fun Routes(routesViewModel: RoutesViewModel) {
                     }) {
                         Icon(
                             imageVector = Icons.Filled.Add,
-                            contentDescription = "Add Route"
+                            contentDescription = "Add Route",
+                            tint = MaterialTheme.colorScheme.primary
                         )
                     }
                 },
@@ -127,10 +135,10 @@ fun Routes(routesViewModel: RoutesViewModel) {
                                  colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent, contentColor = MaterialTheme.colorScheme.primary)
                              ) {
                                  Icon(
-                                     imageVector = if (routeWithInfo.routeWithSteps.route.selected) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                     imageVector = if (routeWithInfo.routeWithSteps.route.selected) Icons.Default.Star else Icons.Default.StarOutline,
                                      contentDescription = if (routeWithInfo.routeWithSteps.route.selected) "unfavourite" else "favourite",
                                      modifier = Modifier.size(32.dp),
-                                     tint = if(routeWithInfo.routeWithSteps.route.selected) Color.Red else Color.Gray
+                                     tint = if(routeWithInfo.routeWithSteps.route.selected) Color(0XFFFFCC00) else Color.Gray
                                  )
                              }
 
@@ -216,20 +224,23 @@ fun Routes(routesViewModel: RoutesViewModel) {
                                  Icon(
                                      painterResource(ic_directions_walk),
                                      contentDescription = "routes",
-                                     modifier = Modifier.size(56.dp)
+                                     modifier = Modifier.size(56.dp),
+                                     tint = MaterialTheme.colorScheme.secondary
                                  )
                              }
                              Text(
                                  "No Routes Setup Yet",
-                                 fontSize = 24.sp,
+                                 fontSize = 22.sp,
                                  textAlign = TextAlign.Center,
-                                 modifier = Modifier.fillMaxWidth()
+                                 modifier = Modifier.fillMaxWidth(),
+                                 fontWeight = FontWeight.Bold
                              )
                              Text(
-                                 "Add a Route by pressing the + button in the top right",
-                                 fontSize = 16.sp,
+                                 "Tap the + button to create your first route",
+                                 fontSize = 14.sp,
                                  textAlign = TextAlign.Center,
-                                 modifier = Modifier.fillMaxWidth()
+                                 modifier = Modifier.fillMaxWidth(),
+                                 color = MaterialTheme.colorScheme.tertiary
                              )
                          }
                          Spacer(Modifier.weight(1f))
@@ -240,16 +251,28 @@ fun Routes(routesViewModel: RoutesViewModel) {
     }
 
     if (showNewRouteModal.value) {
-        Dialog(onDismissRequest = ::onDismissNewRouteModal) {
-            Surface(shape = RoundedCornerShape(16.dp), tonalElevation = 6.dp) {
-                Column(Modifier.padding(12.dp)) {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Text("Create a Route", style = MaterialTheme.typography.titleLarge)
+        Dialog(
+            onDismissRequest = ::onDismissNewRouteModal,
+            DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                tonalElevation = 6.dp,
+                modifier = Modifier.padding(horizontal = 8.dp)
+            ) {
+                Column {
+                    Row(Modifier.padding(top=8.dp, start=8.dp, end=8.dp, bottom = 0.dp).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                        Text(
+                            "Create a Route",
+                            style = MaterialTheme.typography.titleLarge,
+                            color = MaterialTheme.colorScheme.primary
+                        )
                         Spacer(Modifier.weight(1f))
                         IconButton(::onDismissNewRouteModal) {
                             Icon(
                                 imageVector = Icons.Filled.Close,
-                                contentDescription = "Close"
+                                contentDescription = "Close",
+                                tint = MaterialTheme.colorScheme.primary
                             )
                         }
                     }
@@ -263,10 +286,17 @@ fun Routes(routesViewModel: RoutesViewModel) {
     }
 
     if (selectedRouteToView.value != null) {
-        Dialog( { selectedRouteToView.value = null }) {
-            Surface(shape = RoundedCornerShape(16.dp), tonalElevation = 6.dp) {
-                Column(Modifier.padding(4.dp, 24.dp, 4.dp, 4.dp)) {
-                    Row(verticalAlignment = Alignment.CenterVertically) {
+        Dialog(
+            { selectedRouteToView.value = null },
+            DialogProperties(usePlatformDefaultWidth = false)
+        ) {
+            Surface(
+                shape = RoundedCornerShape(16.dp),
+                tonalElevation = 6.dp,
+                modifier = Modifier.padding(horizontal = 8.dp)
+            ) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(top=8.dp, start=8.dp, end=8.dp, bottom = 0.dp)) {
                         Text(
                             "Route ${selectedRouteToView.value?.route?.routeId ?: "Unknown"}",
                             style = MaterialTheme.typography.titleLarge,
@@ -286,8 +316,16 @@ fun Routes(routesViewModel: RoutesViewModel) {
                                 contentDescription = "Delete Route"
                             )
                         }
+                        Spacer(Modifier.width(4.dp))
+                        IconButton({ selectedRouteToView.value = null }) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = "Close",
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
                     }
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(4.dp))
                     MainRoute(mapViewModel, selectedRouteToView.value)
                     Spacer(Modifier.height(8.dp))
                     TextButton(onClick = { selectedRouteToView.value = null }) { Text("Close") }
