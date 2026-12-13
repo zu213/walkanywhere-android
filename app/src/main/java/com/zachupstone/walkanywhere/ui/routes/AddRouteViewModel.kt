@@ -35,10 +35,12 @@ class AddRouteViewModel(application: Application): AndroidViewModel(application)
     private var destination: LatLng? = null
     private val _cameraLocation = mutableStateOf<LatLng?>(null)
     val cameraLocation: State<LatLng?> = _cameraLocation
+    val loading = mutableStateOf(false)
 
     fun addRoute(requestOrigin: LatLng, requestDestination: LatLng) {
         // viewModelScope ensures the network call cancels safely if the user closes the screen
         viewModelScope.launch {
+            loading.value = true
             try {
                 val response = RetrofitClient.mapDirectionsService.getDirections(
                     "${requestOrigin.latitude},${requestOrigin.longitude}",
@@ -56,12 +58,15 @@ class AddRouteViewModel(application: Application): AndroidViewModel(application)
                         _routePolyline.value = polyline
                         origin = requestOrigin
                         destination = requestDestination
+                        loading.value = false
                         return@launch
                     }
                     _directionsError.value = directionsResult?.error_message
                         ?: "No routes found (${directionsResult?.status})"
                 }
+                loading.value = false
             } catch (e: Exception) {
+                loading.value = false
                 _directionsError.value = e.localizedMessage
                 // Handle your error here (e.g., no internet connection)
             }
